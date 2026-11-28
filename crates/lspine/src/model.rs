@@ -413,3 +413,32 @@ pub struct TypeHierarchyItem {
     /// resolving supertypes and subtypes.
     data: Option<LSPAny>,
 }
+
+/// A document highlight is a range inside a text document which deserves
+/// special attention. Usually a document highlight is visualized by changing
+/// the background color of its range.
+///
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct DocumentHighlight {
+    /// The range this highlight applies to.
+    range: Range,
+
+    /// The highlight kind, default is DocumentHighlightKind.Text.
+    kind: Option<DocumentHighlightKind>,
+}
+
+/// A document highlight kind.
+#[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Eq, Hash)]
+#[serde(rename_all = "camelCase")]
+pub struct DocumentHighlightKind(u32);
+
+impl DocumentHighlightKind {
+    /// A textual occurrence.
+    pub const TEXT: Self = Self(1);
+
+    /// Read-access of a symbol, like reading a variable.
+    pub const READ: Self = Self(2);
+
+    /// Write-access of a symbol, like writing to a variable.
+    pub const WRITE: Self = Self(3);
+}

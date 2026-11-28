@@ -282,6 +282,12 @@ impl<T: LanguageServer, R: BufRead, W: Write> Runner<T, R, W> {
                 let result = self.language_server.type_hierarchy_sub_types(params)?;
                 serde_json::to_value(result).map_err(|err| LSPError::from(err).into())
             }
+            (State::Running, "textDocument/documentHighlight") => {
+                let params: DocumentHighlightParams = serde_json::from_value(params)
+                    .map_err(|err| RpcError::new(INVALID_PARAMS, err.to_string()))?;
+                let result = self.language_server.document_hightlight(params)?;
+                serde_json::to_value(result).map_err(|err| LSPError::from(err).into())
+            }
             (State::Running, other) => Err(RpcError::new(
                 METHOD_NOT_FOUND,
                 format!("method not found: {other}"),

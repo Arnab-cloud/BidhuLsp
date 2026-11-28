@@ -193,3 +193,14 @@ pub struct TypeHierarchySubTypesParams {
     partial_result: PartialResultParams,
     item: TypeHierarchyItem,
 }
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct DocumentHighlightParams {
+    #[serde(flatten)]
+    text_document_position: TextDocumentPositionParams,
+    #[serde(flatten)]
+    work_done_progress: WorkDoneProgressParams,
+    #[serde(flatten)]
+    partial_result: PartialResultParams,
+}

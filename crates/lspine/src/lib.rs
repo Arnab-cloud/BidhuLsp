@@ -123,10 +123,18 @@ pub trait LanguageServer {
     ) -> Result<Option<TypeHeirarchyPrepareResult>, LSPError> {
         Ok(None)
     }
+
     fn type_hierarchy_sub_types(
         &mut self,
         _params: TypeHierarchySubTypesParams,
     ) -> Result<Option<TypeHeirarchySubTypesResult>, LSPError> {
+        Ok(None)
+    }
+
+    fn document_hightlight(
+        &mut self,
+        _params: DocumentHighlightParams,
+    ) -> Result<Option<DocumentHighlightResult>, LSPError> {
         Ok(None)
     }
 

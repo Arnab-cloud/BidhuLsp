@@ -104,3 +104,12 @@ pub struct TypeHeirarchySuperTypesResult(pub Box<[TypeHierarchyItem]>);
 ///
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 pub struct TypeHeirarchySubTypesResult(pub Box<[TypeHierarchyItem]>);
+
+/// WARNING this implementation differs from the specification
+///
+/// - result: DocumentHighlight[] | null defined as follows:
+/// - partial result: DocumentHighlight[]
+/// - error: code and message set in case an exception happens during the document highlight request.
+///
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct DocumentHighlightResult(pub Box<[DocumentHighlight]>);
