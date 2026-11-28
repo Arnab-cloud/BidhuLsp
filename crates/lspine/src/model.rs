@@ -10,7 +10,9 @@ pub type DocumentUri = String;
 
 #[derive(serde::Deserialize, Debug)]
 pub struct Envelope {
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub id: Option<RequestId>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub method: Option<String>,
     #[serde(default)]
     pub params: serde_json::Value,
@@ -85,6 +87,7 @@ pub struct LocationLink {
     ///
     /// Used as the underlined span for mouse interaction. Defaults to the word
     /// range at the mouse position.
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub origin_selection_range: Option<Range>,
 
     /// The target resource identifier of this link.
@@ -149,6 +152,7 @@ pub enum TextDocumentContentChangeEvent {
         ///
         /// @deprecated use range instead.
         #[serde(rename = "rangeLength")]
+        #[serde(skip_serializing_if = "Option::is_none")]
         range_length: Option<u32>,
 
         /// The new text for the provided range.
@@ -237,6 +241,7 @@ pub struct TextDocumentPositionParams {
 pub struct WorkDoneProgressParams {
     /// An optional token that a server can use to report work done progress.
     #[serde(rename = "workDoneToken")]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub work_done_token: Option<ProgressToken>,
 }
 
@@ -245,6 +250,7 @@ pub struct PartialResultParams {
     /// An optional token that a server can use to report partial results (e.g.
     /// streaming) to the client.
     #[serde(rename = "partialResultToken")]
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub partial_result_token: Option<ProgressToken>,
 }
 
@@ -290,9 +296,11 @@ pub struct CallHierarchyItem {
     pub kind: SymbolKind,
 
     /// Tags for this item.
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub tags: Option<Box<[SymbolTag]>>,
 
     /// More detail for this item, e.g. the signature of a function.
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub detail: Option<String>,
 
     /// The resource identifier of this item.
@@ -309,6 +317,7 @@ pub struct CallHierarchyItem {
 
     /// A data entry field that is preserved between a call hierarchy prepare and
     /// incoming calls or outgoing calls requests.
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub data: Option<LSPAny>,
 }
 
@@ -390,9 +399,11 @@ pub struct TypeHierarchyItem {
     pub kind: SymbolKind,
 
     /// Tags for this item.
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub tags: Option<Box<[SymbolTag]>>,
 
     /// More detail for this item, e.g. the signature of a function.
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub detail: Option<String>,
 
     /// The resource identifier of this item.
@@ -411,6 +422,7 @@ pub struct TypeHierarchyItem {
     /// supertypes or subtypes requests. It could also be used to identify the
     /// type hierarchy in the server, helping improve the performance on
     /// resolving supertypes and subtypes.
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub data: Option<LSPAny>,
 }
 
@@ -424,6 +436,7 @@ pub struct DocumentHighlight {
     pub range: Range,
 
     /// The highlight kind, default is DocumentHighlightKind.Text.
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub kind: Option<DocumentHighlightKind>,
 }
 
@@ -452,6 +465,7 @@ pub struct DocumentLink {
     pub range: Range,
 
     /// The URI this link points to. If missing, a resolve request is sent later.
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub target: Option<URI>,
 
     /// The tooltip text when you hover over this link.
@@ -462,10 +476,12 @@ pub struct DocumentLink {
     /// localization.
     ///
     /// @since 3.15.0
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub tooltip: Option<String>,
 
     /// A data entry field that is preserved on a document link between a
     /// DocumentLinkRequest and a DocumentLinkResolveRequest.
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub data: Option<LSPAny>,
 }
 
@@ -480,6 +496,7 @@ pub struct Hover {
 
     /// An optional range is a range inside a text document
     /// that is used to visualize a hover, e.g. by changing the background color.
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub range: Option<Range>,
 }
 
