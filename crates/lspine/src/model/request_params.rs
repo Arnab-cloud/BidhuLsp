@@ -204,3 +204,14 @@ pub struct DocumentHighlightParams {
     #[serde(flatten)]
     partial_result: PartialResultParams,
 }
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct DocumentLinkParams {
+    #[serde(flatten)]
+    work_done_progress: WorkDoneProgressParams,
+    #[serde(flatten)]
+    partial_result: PartialResultParams,
+    /// The document to provide document links for.
+    text_document: TextDocumentIdentifier,
+}

@@ -160,7 +160,7 @@ pub enum TextDocumentContentChangeEvent {
     },
 }
 
-#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq, Eq, Clone, Hash)]
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq, Eq, Clone, Hash, Default)]
 pub struct Range {
     /// The range's start position.
     pub start: Position,
@@ -169,7 +169,7 @@ pub struct Range {
     pub end: Position,
 }
 
-#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq, Clone, Eq, Hash)]
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq, Clone, Eq, Hash, Default)]
 pub struct Position {
     /// Line position in a document (zero-based).
     pub line: u32,
@@ -442,3 +442,31 @@ impl DocumentHighlightKind {
     /// Write-access of a symbol, like writing to a variable.
     pub const WRITE: Self = Self(3);
 }
+
+/// A document link is a range in a text document that links to an internal or
+/// external resource, like another text document or a web site.
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct DocumentLink {
+    /// The range this link applies to.
+    pub range: Range,
+
+    /// The URI this link points to. If missing, a resolve request is sent later.
+    pub target: Option<URI>,
+
+    /// The tooltip text when you hover over this link.
+    ///
+    /// If a tooltip is provided, it will be displayed in a string that includes
+    /// instructions on how to trigger the link, such as `{0} (ctrl + click)`.
+    /// The specific instructions vary depending on OS, user settings, and
+    /// localization.
+    ///
+    /// @since 3.15.0
+    pub tooltip: Option<String>,
+
+    /// A data entry field that is preserved on a document link between a
+    /// DocumentLinkRequest and a DocumentLinkResolveRequest.
+    pub data: Option<LSPAny>,
+}
+
+type URI = String;

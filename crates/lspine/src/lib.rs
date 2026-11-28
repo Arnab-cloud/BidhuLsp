@@ -138,6 +138,24 @@ pub trait LanguageServer {
         Ok(None)
     }
 
+    fn document_link(
+        &mut self,
+        _params: DocumentLinkParams,
+    ) -> Result<Option<DocumentLinkResult>, LSPError> {
+        Ok(None)
+    }
+
+    fn document_link_resove(&mut self, _params: DocumentLink) -> Result<DocumentLink, LSPError> {
+        Ok(DocumentLink {
+            data: None,
+            range: Range {
+                ..Default::default()
+            },
+            target: None,
+            tooltip: None,
+        })
+    }
+
     // Workspace Features
     //
 
