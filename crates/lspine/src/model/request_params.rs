@@ -215,3 +215,12 @@ pub struct DocumentLinkParams {
     /// The document to provide document links for.
     text_document: TextDocumentIdentifier,
 }
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct HoverParams {
+    #[serde(flatten)]
+    text_document_position: TextDocumentPositionParams,
+    #[serde(flatten)]
+    work_done_progress: WorkDoneProgressParams,
+}

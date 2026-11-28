@@ -122,3 +122,6 @@ pub struct DocumentHighlightResult(pub Box<[DocumentHighlight]>);
 ///
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 pub struct DocumentLinkResult(pub Box<[DocumentLink]>);
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct HoverResult(pub Hover);

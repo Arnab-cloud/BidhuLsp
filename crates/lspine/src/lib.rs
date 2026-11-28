@@ -156,6 +156,10 @@ pub trait LanguageServer {
         })
     }
 
+    fn hover(&mut self, _params: HoverParams) -> Result<Option<HoverResult>, LSPError> {
+        Ok(None)
+    }
+
     // Workspace Features
     //
 
