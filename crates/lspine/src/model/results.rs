@@ -1,0 +1,85 @@
+use crate::model::*;
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct InitializeResult {
+    pub capabilities: ServerCapabilities,
+    #[serde(rename = "serverInfo")]
+    pub server_info: ServerInfo,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct WillSaveWaitUntilResult(pub Option<Box<[TextEdit]>>);
+
+/// WARNING this implementation differs from the specification
+///
+/// result: Location | Location[] | LocationLink[] |null
+/// partial result: Location[] | LocationLink[]
+/// error: code and message set in case an exception happens during the declaration request.
+///
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+#[serde(untagged)]
+pub enum DeclarationResult {
+    Location(Location),
+    Locations(Box<[Location]>),
+    LocationLink(Box<[LocationLink]>),
+}
+
+/// WARNING this implementation differs from the specification
+///
+/// result: Location | Location[] | LocationLink[] |null
+/// partial result: Location[] | LocationLink[]
+/// error: code and message set in case an exception happens during the declaration request.
+///
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+#[serde(untagged)]
+pub enum DefinitionResult {
+    Location(Location),
+    Locations(Box<[Location]>),
+    LocationLink(Box<[LocationLink]>),
+}
+
+/// WARNING this implementation differs from the specification
+///
+/// result: Location | Location[] | LocationLink[] |null
+/// partial result: Location[] | LocationLink[]
+/// error: code and message set in case an exception happens during the declaration request.
+///
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+#[serde(untagged)]
+pub enum TypeDefinitionResult {
+    Location(Location),
+    Locations(Box<[Location]>),
+    LocationLink(Box<[LocationLink]>),
+}
+
+/// WARNING this implementation differs from the specification
+///
+/// result: Location | Location[] | LocationLink[] |null
+/// partial result: Location[] | LocationLink[]
+/// error: code and message set in case an exception happens during the declaration request.
+///
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+#[serde(untagged)]
+pub enum ImplementationResult {
+    Location(Location),
+    Locations(Box<[Location]>),
+    LocationLink(Box<[LocationLink]>),
+}
+
+/// WARNING this implementation differs from the specification
+///
+/// result: Location[] | null
+/// partial result: Location[]
+/// error: code and message set in case an exception happens during the reference request.
+///
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct RefereneResult(pub Box<[Location]>);
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct CallHierarchyPrepareResult(pub Box<[CallHierarchyItem]>);
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct CallHierarchyIncomingCallResult(pub Box<[CallHierarchyIncomingCall]>);
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct CallHierarchyOutgoingCallsResult(pub Box<[CallHierarchyOutgoingCall]>);
