@@ -110,6 +110,26 @@ pub trait LanguageServer {
         Ok(None)
     }
 
+    fn prepare_type_hierarchy(
+        &mut self,
+        _params: TypeHierarchyPrepareParams,
+    ) -> Result<Option<TypeHeirarchyPrepareResult>, LSPError> {
+        Ok(None)
+    }
+
+    fn type_hierarchy_super_types(
+        &mut self,
+        _params: TypeHierarchySuperTypesParams,
+    ) -> Result<Option<TypeHeirarchyPrepareResult>, LSPError> {
+        Ok(None)
+    }
+    fn type_hierarchy_sub_types(
+        &mut self,
+        _params: TypeHierarchySubTypesParams,
+    ) -> Result<Option<TypeHeirarchySubTypesResult>, LSPError> {
+        Ok(None)
+    }
+
     // Workspace Features
     //
 

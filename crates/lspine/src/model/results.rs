@@ -83,3 +83,24 @@ pub struct CallHierarchyIncomingCallResult(pub Box<[CallHierarchyIncomingCall]>)
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 pub struct CallHierarchyOutgoingCallsResult(pub Box<[CallHierarchyOutgoingCall]>);
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct TypeHeirarchyPrepareResult(pub Box<[TypeHierarchyItem]>);
+
+/// WARNING this implementation differs from the specification
+///
+/// result: TypeHierarchyItem[] | null
+/// partial result: TypeHierarchyItem[]
+/// error: code and message set in case an exception happens during the ‘typeHierarchy/supertypes’ request
+///
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct TypeHeirarchySuperTypesResult(pub Box<[TypeHierarchyItem]>);
+
+/// WARNING this implementation differs from the specification
+///
+/// result: TypeHierarchyItem[] | null
+/// partial result: TypeHierarchyItem[]
+/// error: code and message set in case an exception happens during the ‘typeHierarchy/supertypes’ request
+///
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct TypeHeirarchySubTypesResult(pub Box<[TypeHierarchyItem]>);
