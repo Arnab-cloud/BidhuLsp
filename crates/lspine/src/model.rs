@@ -222,6 +222,15 @@ pub struct CallHierarchyIncomingCallsParams {
     partial_result: PartialResultParams,
     item: CallHierarchyItem,
 }
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct CallHierarchyOutgoingCallsParams {
+    #[serde(flatten)]
+    work_done_progress: WorkDoneProgressParams,
+    #[serde(flatten)]
+    partial_result: PartialResultParams,
+    item: CallHierarchyItem,
+}
 
 // Results
 //
@@ -306,6 +315,9 @@ pub struct CallHierarchyPrepareResult(pub Box<[CallHierarchyItem]>);
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 pub struct CallHierarchyIncomingCallResult(pub Box<[CallHierarchyIncomingCall]>);
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct CallHierarchyOutgoingCallsResult(pub Box<[CallHierarchyOutgoingCall]>);
 
 // ----------------
 //
@@ -523,48 +535,32 @@ pub struct RefereneContext {
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Eq, Hash)]
 #[serde(rename_all = "camelCase")]
 pub struct CallHierarchyItem {
-    /**
-     * The name of this item.
-     */
+    /// The name of this item.
     name: String,
 
-    /**
-     * The kind of this item.
-     */
+    /// The kind of this item.
     kind: SymbolKind,
 
-    /**
-     * Tags for this item.
-     */
+    /// Tags for this item.
     tags: Option<Box<[SymbolTag]>>,
 
-    /**
-     * More detail for this item, e.g. the signature of a function.
-     */
+    /// More detail for this item, e.g. the signature of a function.
     detail: Option<String>,
 
-    /**
-     * The resource identifier of this item.
-     */
+    /// The resource identifier of this item.
     uri: DocumentUri,
 
-    /**
-     * The range enclosing this symbol not including leading/trailing whitespace
-     * but everything else, e.g. comments and code.
-     */
+    /// The range enclosing this symbol not including leading/trailing whitespace
+    /// but everything else, e.g. comments and code.
     range: Range,
 
-    /**
-     * The range that should be selected and revealed when this symbol is being
-     * picked, e.g. the name of a function. Must be contained by the
-     * [`range`](#CallHierarchyItem.range).
-     */
+    /// The range that should be selected and revealed when this symbol is being
+    /// picked, e.g. the name of a function. Must be contained by the
+    /// [`range`](#CallHierarchyItem.range).
     selection_range: Range,
 
-    /**
-     * A data entry field that is preserved between a call hierarchy prepare and
-     * incoming calls or outgoing calls requests.
-     */
+    /// A data entry field that is preserved between a call hierarchy prepare and
+    /// incoming calls or outgoing calls requests.
     data: Option<LSPAny>,
 }
 
@@ -622,5 +618,16 @@ pub struct CallHierarchyIncomingCall {
 
     /// The ranges at which the calls appear. This is relative to the caller
     /// denoted by [`this.from`](#CallHierarchyIncomingCall.from).
+    from_ranges: Box<[Range]>,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct CallHierarchyOutgoingCall {
+    /// The item that is called.
+    to: CallHierarchyItem,
+
+    /// The range at which this item is called. This is the range relative to
+    /// the caller, e.g., the item passed to `callHierarchy/outgoingCalls` request.
     from_ranges: Box<[Range]>,
 }
