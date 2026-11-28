@@ -73,8 +73,8 @@ pub struct ServerInfo {
 /// Represents a location inside a resource, such as a line inside a text file.
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 pub struct Location {
-    uri: DocumentUri,
-    range: Range,
+    pub uri: DocumentUri,
+    pub range: Range,
 }
 
 /// Represents a link between a source and a target location.
@@ -85,21 +85,21 @@ pub struct LocationLink {
     ///
     /// Used as the underlined span for mouse interaction. Defaults to the word
     /// range at the mouse position.
-    origin_selection_range: Option<Range>,
+    pub origin_selection_range: Option<Range>,
 
     /// The target resource identifier of this link.
-    target_uri: DocumentUri,
+    pub target_uri: DocumentUri,
 
     /// The full target range of this link. If the target is, for example, a
     /// symbol, then the target range is the range enclosing this symbol not
     /// including leading/trailing whitespace but everything else like comments.
     /// This information is typically used to highlight the range in the editor.
-    target_range: Range,
+    pub target_range: Range,
 
     /// The range that should be selected and revealed when this link is being
     /// followed, e.g., the name of a function. Must be contained by the
     /// `targetRange`. See also `DocumentSymbol#range`
-    target_selection_range: Range,
+    pub target_selection_range: Range,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
@@ -201,12 +201,12 @@ pub enum TextDocumentSaveReason {
 pub struct TextEdit {
     /// The range of the text document to be manipulated. To insert
     /// text into a document, create a range where start === end.
-    range: Range,
+    pub range: Range,
 
     /// The string to be inserted. For delete operations, use an
     /// empty string.
     #[serde(rename = "newText")]
-    new_text: String,
+    pub new_text: String,
 }
 
 /// Represents information on a file/folder rename.
@@ -216,28 +216,28 @@ pub struct TextEdit {
 pub struct FileRename {
     /// A file:// URI for the original location of the file/folder being renamed.
     #[serde(rename = "oldUri")]
-    old_uri: String,
+    pub old_uri: String,
 
     /// A file:// URI for the new location of the file/folder being renamed.
     #[serde(rename = "newUri")]
-    new_uri: String,
+    pub new_uri: String,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 pub struct TextDocumentPositionParams {
     /// The text document.
     #[serde(rename = "textDocument")]
-    text_document: TextDocumentIdentifier,
+    pub text_document: TextDocumentIdentifier,
 
     /// The position inside the text document.
-    position: Position,
+    pub position: Position,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 pub struct WorkDoneProgressParams {
     /// An optional token that a server can use to report work done progress.
     #[serde(rename = "workDoneToken")]
-    work_done_token: Option<ProgressToken>,
+    pub work_done_token: Option<ProgressToken>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
@@ -245,7 +245,7 @@ pub struct PartialResultParams {
     /// An optional token that a server can use to report partial results (e.g.
     /// streaming) to the client.
     #[serde(rename = "partialResultToken")]
-    partial_result_token: Option<ProgressToken>,
+    pub partial_result_token: Option<ProgressToken>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Eq, Hash)]
@@ -277,39 +277,39 @@ impl From<&str> for ProgressToken {
 #[serde(rename_all = "camelCase")]
 pub struct RefereneContext {
     /// Include the declaration of the current symbol.
-    include_declaration: bool,
+    pub include_declaration: bool,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone, PartialEq, Eq, Hash)]
 #[serde(rename_all = "camelCase")]
 pub struct CallHierarchyItem {
     /// The name of this item.
-    name: String,
+    pub name: String,
 
     /// The kind of this item.
-    kind: SymbolKind,
+    pub kind: SymbolKind,
 
     /// Tags for this item.
-    tags: Option<Box<[SymbolTag]>>,
+    pub tags: Option<Box<[SymbolTag]>>,
 
     /// More detail for this item, e.g. the signature of a function.
-    detail: Option<String>,
+    pub detail: Option<String>,
 
     /// The resource identifier of this item.
-    uri: DocumentUri,
+    pub uri: DocumentUri,
 
     /// The range enclosing this symbol not including leading/trailing whitespace
     /// but everything else, e.g. comments and code.
-    range: Range,
+    pub range: Range,
 
     /// The range that should be selected and revealed when this symbol is being
     /// picked, e.g. the name of a function. Must be contained by the
     /// [`range`](#CallHierarchyItem.range).
-    selection_range: Range,
+    pub selection_range: Range,
 
     /// A data entry field that is preserved between a call hierarchy prepare and
     /// incoming calls or outgoing calls requests.
-    data: Option<LSPAny>,
+    pub data: Option<LSPAny>,
 }
 
 /// A symbol kind.
@@ -384,34 +384,34 @@ pub struct CallHierarchyOutgoingCall {
 #[serde(rename_all = "camelCase")]
 pub struct TypeHierarchyItem {
     /// The name of this item.
-    name: String,
+    pub name: String,
 
     /// The kind of this item.
-    kind: SymbolKind,
+    pub kind: SymbolKind,
 
     /// Tags for this item.
-    tags: Option<Box<[SymbolTag]>>,
+    pub tags: Option<Box<[SymbolTag]>>,
 
     /// More detail for this item, e.g. the signature of a function.
-    detail: Option<String>,
+    pub detail: Option<String>,
 
     /// The resource identifier of this item.
-    uri: DocumentUri,
+    pub uri: DocumentUri,
 
     /// The range enclosing this symbol not including leading/trailing whitespace
     /// but everything else, e.g. comments and code.
-    range: Range,
+    pub range: Range,
 
     /// The range that should be selected and revealed when this symbol is being
     /// picked, e.g. the name of a function. Must be contained by the
     /// [`range`](#TypeHierarchyItem.range).
-    selection_range: Range,
+    pub selection_range: Range,
 
     /// A data entry field that is preserved between a type hierarchy prepare and
     /// supertypes or subtypes requests. It could also be used to identify the
     /// type hierarchy in the server, helping improve the performance on
     /// resolving supertypes and subtypes.
-    data: Option<LSPAny>,
+    pub data: Option<LSPAny>,
 }
 
 /// A document highlight is a range inside a text document which deserves
@@ -421,10 +421,10 @@ pub struct TypeHierarchyItem {
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 pub struct DocumentHighlight {
     /// The range this highlight applies to.
-    range: Range,
+    pub range: Range,
 
     /// The highlight kind, default is DocumentHighlightKind.Text.
-    kind: Option<DocumentHighlightKind>,
+    pub kind: Option<DocumentHighlightKind>,
 }
 
 /// A document highlight kind.
