@@ -213,6 +213,16 @@ pub struct CallHierarchyPrepareParams {
     work_done_progress: WorkDoneProgressParams,
 }
 
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct CallHierarchyIncomingCallsParams {
+    #[serde(flatten)]
+    work_done_progress: WorkDoneProgressParams,
+    #[serde(flatten)]
+    partial_result: PartialResultParams,
+    item: CallHierarchyItem,
+}
+
 // Results
 //
 
@@ -293,6 +303,9 @@ pub struct RefereneResult(pub Box<[Location]>);
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 pub struct CallHierarchyPrepareResult(pub Box<[CallHierarchyItem]>);
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct CallHierarchyIncomingCallResult(pub Box<[CallHierarchyIncomingCall]>);
 
 // ----------------
 //
@@ -600,3 +613,14 @@ impl SymbolTag {
 }
 
 type LSPAny = serde_json::Value;
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct CallHierarchyIncomingCall {
+    /// The item that makes the call.
+    from: CallHierarchyItem,
+
+    /// The ranges at which the calls appear. This is relative to the caller
+    /// denoted by [`this.from`](#CallHierarchyIncomingCall.from).
+    from_ranges: Box<[Range]>,
+}

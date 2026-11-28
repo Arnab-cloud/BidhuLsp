@@ -96,6 +96,13 @@ pub trait LanguageServer {
         Ok(None)
     }
 
+    fn call_hierarchy_incoming_calls(
+        &mut self,
+        _params: CallHierarchyIncomingCallsParams,
+    ) -> Result<Option<CallHierarchyIncomingCallResult>, LSPError> {
+        Ok(None)
+    }
+
     // Workspace Features
     //
 
