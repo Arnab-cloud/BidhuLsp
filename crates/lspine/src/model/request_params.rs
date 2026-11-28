@@ -39,14 +39,14 @@ pub struct DidChangeTextDocumentParams {
     /// - apply the `TextDocumentContentChangeEvent`s in a single notification
     ///   in the order you receive them.
     #[serde(rename = "contentChanges")]
-    content_changes: Box<[TextDocumentContentChangeEvent]>,
+    pub content_changes: Box<[TextDocumentContentChangeEvent]>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 pub struct DidCloseTextDocumentParams {
     /// The document that was closed.
     #[serde(rename = "textDocument")]
-    text_document: TextDocumentIdentifier,
+    pub text_document: TextDocumentIdentifier,
 }
 
 /// The parameters send in a will save text document notification.
@@ -54,21 +54,21 @@ pub struct DidCloseTextDocumentParams {
 pub struct WillSaveTextDocumentParams {
     /// The document that will be saved.
     #[serde(rename = "textDocument")]
-    text_document: TextDocumentIdentifier,
+    pub text_document: TextDocumentIdentifier,
 
     /// The 'TextDocumentSaveReason'.
-    reason: TextDocumentSaveReason,
+    pub reason: TextDocumentSaveReason,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 pub struct DidSaveTextDocumentParams {
     /// The document that was saved.
     #[serde(rename = "textDocument")]
-    text_document: TextDocumentIdentifier,
+    pub text_document: TextDocumentIdentifier,
 
     /// Optional the content when saved. Depends on the includeText value
     /// when the save notification was requested.
-    text: Option<String>,
+    pub text: Option<String>,
 }
 
 /// The parameters sent in notifications/requests for user-initiated renames
@@ -77,150 +77,150 @@ pub struct DidSaveTextDocumentParams {
 pub struct RenameFilesParams {
     /// An array of all files/folders renamed in this operation. When a folder
     /// is renamed, only the folder will be included, and not its children.
-    files: Box<[FileRename]>,
+    pub files: Box<[FileRename]>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct DeclarationParams {
     #[serde(flatten)]
-    text_document_position: TextDocumentPositionParams,
+    pub text_document_position: TextDocumentPositionParams,
     #[serde(flatten)]
-    work_done_progress: WorkDoneProgressParams,
+    pub work_done_progress: WorkDoneProgressParams,
     #[serde(flatten)]
-    partial_result: PartialResultParams,
+    pub partial_result: PartialResultParams,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct DefinitionParams {
     #[serde(flatten)]
-    text_document_position: TextDocumentPositionParams,
+    pub text_document_position: TextDocumentPositionParams,
     #[serde(flatten)]
-    work_done_progress: WorkDoneProgressParams,
+    pub work_done_progress: WorkDoneProgressParams,
     #[serde(flatten)]
-    partial_result: PartialResultParams,
+    pub partial_result: PartialResultParams,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct TypeDefinitionParams {
     #[serde(flatten)]
-    text_document_position: TextDocumentPositionParams,
+    pub text_document_position: TextDocumentPositionParams,
     #[serde(flatten)]
-    work_done_progress: WorkDoneProgressParams,
+    pub work_done_progress: WorkDoneProgressParams,
     #[serde(flatten)]
-    partial_result: PartialResultParams,
+    pub partial_result: PartialResultParams,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ImplementationParams {
     #[serde(flatten)]
-    text_document_position: TextDocumentPositionParams,
+    pub text_document_position: TextDocumentPositionParams,
     #[serde(flatten)]
-    work_done_progress: WorkDoneProgressParams,
+    pub work_done_progress: WorkDoneProgressParams,
     #[serde(flatten)]
-    partial_result: PartialResultParams,
+    pub partial_result: PartialResultParams,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ReferenceParams {
     #[serde(flatten)]
-    text_document_position: TextDocumentPositionParams,
+    pub text_document_position: TextDocumentPositionParams,
     #[serde(flatten)]
-    work_done_progress: WorkDoneProgressParams,
+    pub work_done_progress: WorkDoneProgressParams,
     #[serde(flatten)]
-    partial_result: PartialResultParams,
-    context: RefereneContext,
+    pub partial_result: PartialResultParams,
+    pub context: RefereneContext,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct CallHierarchyPrepareParams {
     #[serde(flatten)]
-    text_document_position: TextDocumentPositionParams,
+    pub text_document_position: TextDocumentPositionParams,
     #[serde(flatten)]
-    work_done_progress: WorkDoneProgressParams,
+    pub work_done_progress: WorkDoneProgressParams,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct CallHierarchyIncomingCallsParams {
     #[serde(flatten)]
-    work_done_progress: WorkDoneProgressParams,
+    pub work_done_progress: WorkDoneProgressParams,
     #[serde(flatten)]
-    partial_result: PartialResultParams,
-    item: CallHierarchyItem,
+    pub partial_result: PartialResultParams,
+    pub item: CallHierarchyItem,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct CallHierarchyOutgoingCallsParams {
     #[serde(flatten)]
-    work_done_progress: WorkDoneProgressParams,
+    pub work_done_progress: WorkDoneProgressParams,
     #[serde(flatten)]
-    partial_result: PartialResultParams,
-    item: CallHierarchyItem,
+    pub partial_result: PartialResultParams,
+    pub item: CallHierarchyItem,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct TypeHierarchyPrepareParams {
     #[serde(flatten)]
-    text_document_position: TextDocumentPositionParams,
+    pub text_document_position: TextDocumentPositionParams,
     #[serde(flatten)]
-    work_done_progress: WorkDoneProgressParams,
+    pub work_done_progress: WorkDoneProgressParams,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct TypeHierarchySuperTypesParams {
     #[serde(flatten)]
-    work_done_progress: WorkDoneProgressParams,
+    pub work_done_progress: WorkDoneProgressParams,
     #[serde(flatten)]
-    partial_result: PartialResultParams,
-    item: TypeHierarchyItem,
+    pub partial_result: PartialResultParams,
+    pub item: TypeHierarchyItem,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct TypeHierarchySubTypesParams {
     #[serde(flatten)]
-    work_done_progress: WorkDoneProgressParams,
+    pub work_done_progress: WorkDoneProgressParams,
     #[serde(flatten)]
-    partial_result: PartialResultParams,
-    item: TypeHierarchyItem,
+    pub partial_result: PartialResultParams,
+    pub item: TypeHierarchyItem,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct DocumentHighlightParams {
     #[serde(flatten)]
-    text_document_position: TextDocumentPositionParams,
+    pub text_document_position: TextDocumentPositionParams,
     #[serde(flatten)]
-    work_done_progress: WorkDoneProgressParams,
+    pub work_done_progress: WorkDoneProgressParams,
     #[serde(flatten)]
-    partial_result: PartialResultParams,
+    pub partial_result: PartialResultParams,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct DocumentLinkParams {
     #[serde(flatten)]
-    work_done_progress: WorkDoneProgressParams,
+    pub work_done_progress: WorkDoneProgressParams,
     #[serde(flatten)]
-    partial_result: PartialResultParams,
+    pub partial_result: PartialResultParams,
     /// The document to provide document links for.
-    text_document: TextDocumentIdentifier,
+    pub text_document: TextDocumentIdentifier,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct HoverParams {
     #[serde(flatten)]
-    text_document_position: TextDocumentPositionParams,
+    pub text_document_position: TextDocumentPositionParams,
     #[serde(flatten)]
-    work_done_progress: WorkDoneProgressParams,
+    pub work_done_progress: WorkDoneProgressParams,
 }
