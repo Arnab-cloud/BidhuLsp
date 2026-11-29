@@ -160,6 +160,10 @@ pub trait LanguageServer {
         Ok(None)
     }
 
+    fn code_lens(&mut self, _params: CodeLensParams) -> Result<Option<CodeLensResult>, LSPError> {
+        Ok(None)
+    }
+
     // Workspace Features
     //
 

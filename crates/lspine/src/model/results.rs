@@ -125,3 +125,11 @@ pub struct DocumentLinkResult(pub Box<[DocumentLink]>);
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
 pub struct HoverResult(pub Hover);
+
+/// WARNING this implementation differs from the specification
+///
+/// - result: CodeLens[] | null defined as follows:
+/// - partial result: CodeLens[]
+/// - error: code and message set in case an exception happens during the code lens request.
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct CodeLensResult(pub Box<CodeLens>);

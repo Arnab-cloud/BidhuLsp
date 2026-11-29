@@ -224,3 +224,16 @@ pub struct HoverParams {
     #[serde(flatten)]
     pub work_done_progress: WorkDoneProgressParams,
 }
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct CodeLensParams {
+    #[serde(flatten)]
+    pub work_done_progress: WorkDoneProgressParams,
+
+    #[serde(flatten)]
+    pub partial_result: PartialResultParams,
+
+    /// The document to request code lens for.
+    pub text_document: TextDocumentIdentifier,
+}

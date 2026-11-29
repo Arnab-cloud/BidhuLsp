@@ -576,3 +576,45 @@ pub enum MarkupKind {
     /// Markdown is supported as a content format.
     Markdown,
 }
+
+/// A code lens represents a command that should be shown along with
+/// source text, like the number of references, a way to run tests, etc.
+///
+/// A code lens is _unresolved_ when no command is associated to it. For
+/// performance reasons the creation of a code lens and resolving should be done
+/// in two stages.
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct CodeLens {
+    /// The range in which this code lens is valid. Should only span a single
+    /// line.
+    range: Range,
+
+    /// The command this code lens represents.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    command: Option<Command>,
+
+    /// A data entry field that is preserved on a code lens item between
+    /// a code lens and a code lens resolve request.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    data: Option<LSPAny>,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, PartialEq)]
+pub struct Command {
+    /// Title of the command, like `save`.
+    pub title: String,
+
+    /// An optional tooltip.
+    ///
+    /// @since 3.18.0
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tooltip: Option<String>,
+
+    /// The identifier of the actual command handler.
+    pub command: String,
+
+    /// Arguments that the command handler should be
+    /// invoked with.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub arguments: Option<Box<[LSPAny]>>,
+}
